@@ -1,3 +1,5 @@
+# 0. [Design Principle](Design.md)
+
 # 1. Configuration
 # 1.1 Module
 # 1.2 Object Lifecycle management
@@ -30,3 +32,4 @@
 ## 9.4 HTML Template
 ## 9.5 ElasticSearch
 
+# 10. [FAQ](FAQ.md)
