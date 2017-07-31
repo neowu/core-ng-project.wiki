@@ -1,8 +1,8 @@
 # 0. [Design Principle](Design)
 
-# 1. Configuration
-# 1.1 Module
-# 1.2 Object Lifecycle management
+# 1. [Project Structure](Project)
+
+# 2. [Configuration](Config)
 
 # 2. HTTP, MVC
 ## 2.1 MVC
