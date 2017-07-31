@@ -1,4 +1,4 @@
-# 0. [Design Principle](Design.md)
+# 0. [Design Principle](Design)
 
 # 1. Configuration
 # 1.1 Module
@@ -32,4 +32,4 @@
 ## 9.4 HTML Template
 ## 9.5 ElasticSearch
 
-# 10. [FAQ](FAQ.md)
+# 10. [FAQ](FAQ)
