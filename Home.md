@@ -23,7 +23,7 @@
 
 # 7. Validation
 
-# 8. Database Access
+# 8. [Database](Database)
 
 # 9. Other 3rd party lib encapsulation
 ## 9.1 Redis
