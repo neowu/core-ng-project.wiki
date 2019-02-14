@@ -21,7 +21,7 @@
 
 # 6. Cache
 
-# 7. Validation
+# 7. [Bean and Validation](Bean)
 
 # 8. [Database](Database)
 
