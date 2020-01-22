@@ -38,7 +38,10 @@ spec:
                     "ignoreWarnings": [
                       {"apps": ["website"], "errorCodes": ["PATH_NOT_FOUND"]}
                     ],
-                    "criticalErrors": [],
+                    "criticalErrors": [
+                      {"errorCodes": ["CRITICAL_ERROR"]}
+                    ],
+                    "site": "dev",
                     "kibanaURL": "http://kibana:5601",
                     "channel": {
                       "eventError": "mockChannel",
