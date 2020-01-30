@@ -50,6 +50,16 @@ spec:
                       "actionWarn": "mockChannel"
                     }
                   }
+            - name: APP_MONITOR_CONFIG
+              value: |
+                {
+                  "redis": {
+                    "session": {
+                      "hosts": ["session-0.session"]
+                    }
+                  }
+                }
+
           readinessProbe:
             httpGet:
               path: /health-check
