@@ -24,7 +24,7 @@ spec:
         pool: ops
       containers:
         - name: monitor
-          image: neowu/monitor:7.3.3
+          image: neowu/monitor:7.3.4
           env:
             - name: JAVA_OPTS
               value: "-XX:+UseG1GC -XX:MaxRAMPercentage=85 -Xss256k"
@@ -52,13 +52,13 @@ spec:
                   }
             - name: APP_MONITOR_CONFIG
               value: |
-                {
-                  "redis": {
-                    "session": {
+                  {
+                    "redis": {
+                      "session": {
                       "hosts": ["session-0.session"]
+                      }
                     }
                   }
-                }
 
           readinessProbe:
             httpGet:
