@@ -24,7 +24,7 @@ spec:
         pool: ops
       containers:
         - name: monitor
-          image: neowu/monitor:7.3.4
+          image: neowu/monitor:7.3.4.1
           env:
             - name: JAVA_OPTS
               value: "-XX:+UseG1GC -XX:MaxRAMPercentage=85 -Xss256k"
