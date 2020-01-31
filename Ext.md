@@ -54,8 +54,8 @@ spec:
               value: |
                   {
                     "redis": {
-                      "session": {
-                      "hosts": ["session-0.session"]
+                      "app": {
+                        "hosts": ["redis-0.redis"]
                       }
                     }
                   }
