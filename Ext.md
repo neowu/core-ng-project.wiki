@@ -57,6 +57,11 @@ spec:
                       "app": {
                         "hosts": ["redis-0.redis"]
                       }
+                    },
+                    "es": {
+                      "app": {
+                        "hosts": ["es-0.es"]
+                      }
                     }
                   }
 
