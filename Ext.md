@@ -1,10 +1,29 @@
 # monitor example kube config
 ```yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: monitor
+  namespace: platform
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: platform:monitor
+subjects:
+- kind: ServiceAccount
+  name: monitor
+  namespace: platform
+roleRef:
+  kind: ClusterRole
+  name: view
+  apiGroup: rbac.authorization.k8s.io
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: monitor
-  namespace: dev
+  namespace: platform
 spec:
   replicas: 1
   selector:
@@ -22,58 +41,58 @@ spec:
     spec:
       nodeSelector:
         pool: ops
+      serviceAccountName: monitor
       containers:
-        - name: monitor
-          image: neowu/monitor:7.3.4.1
-          env:
-            - name: JAVA_OPTS
-              value: "-XX:+UseG1GC -XX:MaxRAMPercentage=85 -Xss256k"
-            - name: SYS_KAFKA_URI
-              value: "log-kafka-0.log-kafka:9092"
-            - name: APP_SLACK_TOKEN
-              value: "mockToken"            
-            - name: APP_ALERT_CONFIG
-              value: |
-                  {
-                    "ignoreWarnings": [
-                      {"apps": ["website"], "errorCodes": ["PATH_NOT_FOUND"]}
-                    ],
-                    "criticalErrors": [
-                      {"errorCodes": ["CRITICAL_ERROR"]}
-                    ],
-                    "site": "dev",
-                    "kibanaURL": "http://kibana:5601",
-                    "channel": {
-                      "eventError": "mockChannel",
-                      "eventWarn": "mockChannel",
-                      "actionError": "mockChannel",
-                      "actionWarn": "mockChannel"
-                    }
-                  }
-            - name: APP_MONITOR_CONFIG
-              value: |
-                  {
-                    "redis": {
-                      "app": {
-                        "hosts": ["redis-0.redis"]
-                      }
-                    },
-                    "es": {
-                      "app": {
-                        "hosts": ["es-0.es"]
-                      }
-                    }
-                  }
-
-          readinessProbe:
-            httpGet:
-              path: /health-check
-              port: 8080
-            initialDelaySeconds: 10
-            periodSeconds: 10
-          resources:
-            limits:
-              cpu: 200m
-              memory: 200Mi
-
+      - name: monitor
+        image: neowu/monitor:7.4.2-b0
+        env:
+        - name: JAVA_OPTS
+          value: "-XX:+UseG1GC -XX:MaxRAMPercentage=85 -Xss256k"
+        - name: SYS_KAFKA_URI
+          value: "log-kafka-0.log-kafka:9092"
+        - name: APP_SLACK_TOKEN
+          value: "xxxxxxx"
+        - name: APP_ALERT_CONFIG
+          value: |
+            {
+              "ignoreWarnings": [
+                {"apps": ["backoffice", "log-collector"], "errorCodes": ["FORBIDDEN", "PATH_NOT_FOUND", "UNAUTHORIZED", "METHOD_NOT_ALLOWED"]}                
+              ],
+              "criticalErrors": [
+                {"errorCodes": ["FAILED_TO_START", "POD_FAILURE"]},
+                {"errorCodes": ["RUNTIME_ERROR", "LIFECYCLE_ERROR", "API_VALIDATION_ERROR"]}
+              ],
+              "site": "dev / platform",
+              "kibanaURL": "http://kube.example.com:30101",
+              "channel": {
+                "eventError": "xxxxxxx",
+                "eventWarn": "xxxxxxx",
+                "actionError": "xxxxxxx",
+                "actionWarn": "xxxxxxx"
+              }
+            }
+        - name: APP_MONITOR_CONFIG
+          value: |
+            {
+              "redis": {
+                "cache": { "hosts": ["cache"] },
+                "session": { "hosts": ["session-0.session"] }                
+              },
+              "es": {
+                "log": { "hosts": ["log-es-0.log-es"], "highHeapUsageThreshold": 0.8 }
+              },
+              "kube": {
+                "namespaces": ["platform", "ops"]
+              }
+            }
+        readinessProbe:
+          httpGet:
+            path: /health-check
+            scheme: HTTPS
+            port: 8443
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        resources:
+          limits:
+            memory: 256Mi
 ```
