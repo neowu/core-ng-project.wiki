@@ -44,7 +44,7 @@ spec:
       serviceAccountName: monitor
       containers:
       - name: monitor
-        image: neowu/monitor:7.4.2-b0
+        image: neowu/monitor:7.5.1
         env:
         - name: JAVA_OPTS
           value: "-XX:+UseG1GC -XX:MaxRAMPercentage=85 -Xss256k"
@@ -79,7 +79,7 @@ spec:
                 "session": { "hosts": ["session-0.session"] }                
               },
               "es": {
-                "log": { "hosts": ["log-es-0.log-es"], "highHeapUsageThreshold": 0.8 }
+                "log": { "host": "log-es-0.log-es", "highHeapUsageThreshold": 0.8 }
               },
               "kube": {
                 "namespaces": ["platform", "ops"]
