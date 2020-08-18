@@ -44,7 +44,7 @@ spec:
       serviceAccountName: monitor
       containers:
       - name: monitor
-        image: neowu/monitor:7.5.1
+        image: neowu/monitor:7.5.3
         env:
         - name: JAVA_OPTS
           value: "-XX:+UseG1GC -XX:MaxRAMPercentage=85 -Xss256k"
@@ -80,6 +80,9 @@ spec:
               },
               "es": {
                 "log": { "host": "log-es-0.log-es", "highHeapUsageThreshold": 0.8 }
+              },
+              "kafka": {
+                "log": { "host": "log-kafka-0.log-kafka", "highHeapUsageThreshold": 0.8 }
               },
               "kube": {
                 "namespaces": ["platform", "ops"]
