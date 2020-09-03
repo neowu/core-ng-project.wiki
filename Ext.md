@@ -44,7 +44,7 @@ spec:
       serviceAccountName: monitor
       containers:
       - name: monitor
-        image: neowu/monitor:7.5.3
+        image: neowu/monitor:7.5.7
         env:
         - name: JAVA_OPTS
           value: "-XX:+UseG1GC -XX:MaxRAMPercentage=85 -Xss256k"
@@ -55,8 +55,8 @@ spec:
         - name: APP_ALERT_CONFIG
           value: |
             {
-              "ignoreWarnings": [
-                {"apps": ["backoffice", "log-collector"], "errorCodes": ["FORBIDDEN", "PATH_NOT_FOUND", "UNAUTHORIZED", "METHOD_NOT_ALLOWED"]}                
+              "ignoreErrors": [
+                {"apps": ["backoffice", "log-collector"], "severity": "WARN", "errorCodes": ["FORBIDDEN", "PATH_NOT_FOUND", "UNAUTHORIZED", "METHOD_NOT_ALLOWED"]}                
               ],
               "criticalErrors": [
                 {"errorCodes": ["FAILED_TO_START", "POD_FAILURE"]},
@@ -64,11 +64,11 @@ spec:
               ],
               "site": "dev / platform",
               "kibanaURL": "http://kube.example.com:30101",
-              "channel": {
-                "eventError": "xxxxxxx",
-                "eventWarn": "xxxxxxx",
-                "actionError": "xxxxxxx",
-                "actionWarn": "xxxxxxx"
+              "channels": {
+                  "xxx": {"severity": "ERROR", "indices": ["trace", "stat"]},
+                  "xxx": {"severity": "WARN", "indices": ["trace", "stat"]},
+                  "xxx": {"severity": "ERROR", "indices": ["event"]},
+                  "xxx": {"severity": "WARN", "indices": ["event"]}
               }
             }
         - name: APP_MONITOR_CONFIG
