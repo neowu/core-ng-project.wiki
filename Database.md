@@ -6,11 +6,11 @@ Repository<T> is mainly syntax sugar, helps to generate essential SQL statement 
 
 # Config
 In module, to register entity
-```
+```java
 db().repository(Entity.class);
 ```
 Then in other class, it can inject Repository via
-```
+```java
 @Inject
 Respository<Entity> entityRepository;
 ``` 
@@ -18,7 +18,7 @@ Respository<Entity> entityRepository;
 ## Basic C.R.U.D Operations
 
 The following entity class will be assumed:
-```
+```java
 @Table(name = "customer")
 public class Customer {
     @PrimaryKey(autoIncrement = true)
@@ -46,7 +46,7 @@ public class Customer {
 ```
 ### Create record
 To add a new record, instantiate an entity class and assign all properties and call Repository#insert method/
-```
+```java
 Customer customer = new Customer();
 customer.email = request.email;
 customer.firstName = request.firstName;
@@ -56,15 +56,15 @@ customer.id = customerRepository.insert(customer).get();
 ```
 ### Update record
 To update a record, load the entity from db
-```
+```java
 Customer customer = customerRepository.get(id).orElseThrow(() -> new NotFoundException("customer not found, id = " + id.toString()));
 ```
  or instantiate an entity class and assign primary key manually
-```
+```java
 customer.id = id;
 ```
 and then update it's properties accordingly:
-```
+```java
 customer.updatedTime = LocalDateTime.now();
 customer.firstName = request.firstName;
 if (request.lastName != null) {
@@ -74,12 +74,12 @@ customerRepository.update(customer);
 ```
 ### Delete record
 To delete a record simply call Repository.delete method and provide primary key value:
-```
+```java
 customerRepository.delete(id);
 ```
 ## Query usage
 core-ng supports dynamic queries through Query interface, it defines useful methods like skip(), limit(), where(), fetch() and count(), see below example:
-```
+```java
 Query<Customer> query = customerRepository.select();
 query.skip(request.skip)
      .limit(request.limit);
