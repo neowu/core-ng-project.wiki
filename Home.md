@@ -1,4 +1,4 @@
-# 0. [Design Principle](Design)
+# 0. [Design Principle](../spec/design_priciple.md)
 
 # 1. [Project Structure](Project)
 
